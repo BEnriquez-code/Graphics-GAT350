@@ -127,8 +127,10 @@ namespace nu
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
 		ImGui::ColorEdit3("Emissive", glm::value_ptr(m_data.emissiveColor));
+		ImGui::SliderFloat("NormalStrength", &m_data.normalStrength, 1, 10);
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
+		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
 
 		ImGui::TextColored({0, 1, 0,1}, "Textures");
 		ImGui::Separator();

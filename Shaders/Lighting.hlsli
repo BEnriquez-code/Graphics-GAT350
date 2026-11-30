@@ -12,9 +12,11 @@ struct Material
     float3 specularColor;
     float shininess;
     float3 emissiveColor;
+    float normalStrength;
     float padding;
     float2 tiling;
     float2 offset;
+    float4 params;
 };
 
 struct Light
