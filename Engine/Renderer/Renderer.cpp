@@ -51,11 +51,11 @@ namespace nu
         return true;
     }
 
-    void Renderer::SetColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a)const {
+    void Renderer::SetColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a) const {
         SDL_SetRenderDrawColor(m_renderer, r, g, b, a);
     }
 
-    void Renderer::SetColor(float r, float g, float b, float a)const {
+    void Renderer::SetColor(float r, float g, float b, float a) const {
         SDL_SetRenderDrawColorFloat(m_renderer, r, g ,b ,a);
 	}
 
@@ -71,15 +71,13 @@ namespace nu
         SDL_RenderPresent(m_renderer);
     }
 
-    bool Renderer::BeginFrame()
-    {
+    bool Renderer::BeginFrame() {
         m_commandBuffer = SDL_AcquireGPUCommandBuffer(m_gpuDevice);
         if (!m_commandBuffer)
         {
             std::cerr << "Could not acquire command buffer: " << SDL_GetError() << std::endl;
             return false;
         }
-
 
         m_swapchainTexture = nullptr;
         if (!SDL_WaitAndAcquireGPUSwapchainTexture(m_commandBuffer, m_window, &m_swapchainTexture, nullptr, nullptr))
@@ -88,26 +86,11 @@ namespace nu
             return false;
         }
 
-        if (m_swapchainTexture != nullptr)
-        {
-            // configure the color target attachments (This handles clearing the screen)
-            SDL_GPUColorTargetInfo color_target_info{};
-            color_target_info.texture = m_swapchainTexture;
-            color_target_info.clear_color = SDL_FColor{GetClearColor().r, GetClearColor().g, GetClearColor().b, 1.0f};
-            color_target_info.load_op = SDL_GPU_LOADOP_CLEAR;
-            color_target_info.store_op = SDL_GPU_STOREOP_STORE;
-
-            // configure the depth target (This handles the depth sorting)
-            SDL_GPUDepthStencilTargetInfo depthTargetInfo = {};
-            depthTargetInfo.texture = m_depthTexture;
-            depthTargetInfo.clear_depth = 1.0f;
-            depthTargetInfo.load_op = SDL_GPU_LOADOP_CLEAR;
-            depthTargetInfo.store_op = SDL_GPU_STOREOP_DONT_CARE;
-            depthTargetInfo.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
-            depthTargetInfo.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
-
-            m_renderPass = SDL_BeginGPURenderPass(m_commandBuffer, &color_target_info, 1, &depthTargetInfo);
+        if (!m_swapchainTexture) {
+			SDL_SubmitGPUCommandBuffer(m_commandBuffer);
+			return false;
         }
+        
 
         return true;
     }
@@ -125,6 +108,49 @@ namespace nu
         m_swapchainTexture = nullptr;
 
         return true;
+    }
+
+    void Renderer::BeginRenderPass() {
+        if (m_swapchainTexture != nullptr)
+        {
+            SDL_GPUColorTargetInfo color_target_info{};
+            color_target_info.texture = m_swapchainTexture;
+            color_target_info.clear_color = SDL_FColor{ GetClearColor().r, GetClearColor().g, GetClearColor().b, 1.0f };
+            color_target_info.load_op = SDL_GPU_LOADOP_CLEAR;
+            color_target_info.store_op = SDL_GPU_STOREOP_STORE;
+
+            SDL_GPUDepthStencilTargetInfo depthTargetInfo = {};
+            depthTargetInfo.texture = m_depthTexture;
+            depthTargetInfo.clear_depth = 1.0f;
+            depthTargetInfo.load_op = SDL_GPU_LOADOP_CLEAR;
+            depthTargetInfo.store_op = SDL_GPU_STOREOP_DONT_CARE;
+            depthTargetInfo.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
+            depthTargetInfo.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
+
+            m_renderPass = SDL_BeginGPURenderPass(m_commandBuffer, &color_target_info, 1, &depthTargetInfo);
+        }
+    }
+
+    void Renderer::BeginRenderPass(Texture& colorTexture, Texture& depthTexture) {
+
+        if (m_swapchainTexture != nullptr)
+        {
+            SDL_GPUColorTargetInfo color_target_info{};
+            color_target_info.texture = colorTexture.GetGPUTexture();
+            color_target_info.clear_color = SDL_FColor{ GetClearColor().r, GetClearColor().g, GetClearColor().b, 1.0f };
+            color_target_info.load_op = SDL_GPU_LOADOP_CLEAR;
+            color_target_info.store_op = SDL_GPU_STOREOP_STORE;
+
+            SDL_GPUDepthStencilTargetInfo depthTargetInfo = {};
+            depthTargetInfo.texture = depthTexture.GetGPUTexture();
+            depthTargetInfo.clear_depth = 1.0f;
+            depthTargetInfo.load_op = SDL_GPU_LOADOP_CLEAR;
+            depthTargetInfo.store_op = SDL_GPU_STOREOP_DONT_CARE;
+            depthTargetInfo.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
+            depthTargetInfo.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
+
+            m_renderPass = SDL_BeginGPURenderPass(m_commandBuffer, &color_target_info, 1, &depthTargetInfo);
+        }
     }
 
     void Renderer::EndRenderPass() {

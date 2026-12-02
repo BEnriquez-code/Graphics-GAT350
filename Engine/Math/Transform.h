@@ -41,7 +41,7 @@ namespace nu {
             }   
             
             if (JSON_HAS(value, rotation)) {
-                glm::vec3 euler;
+                glm::vec3 euler { 0.0f };
                 JSON_READ_NAME(value,"rotation", euler);
                 SetRotation(euler);
             

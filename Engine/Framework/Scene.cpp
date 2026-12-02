@@ -93,24 +93,29 @@ namespace nu {
 	void Scene::Draw(const Renderer& renderer) {
 		FrameUniform frameUniform{};
 
-		auto camera = GetActorByName<Actor>("Camera");
-		if (camera) {
-			auto cameraComponent = camera->GetComponent<CameraComponent>();
-			if (cameraComponent) {
-				
-				frameUniform.cameraPosition = camera->GetTransform().position;
-				frameUniform.view = cameraComponent->GetViewMatrix();
-				frameUniform.projection = cameraComponent->GetProjectionMatrix();
-				frameUniform.viewProjection = frameUniform.projection * frameUniform.view;
+		auto cameras = GetActorsByTag<Actor>("Camera");
+		for (auto camera : cameras) {
+			if (!camera->IsActive()) continue;
 
-				renderer.SetVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
-				renderer.SetFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+			if (camera) {
+				auto cameraComponent = camera->GetComponent<CameraComponent>();
+				if (cameraComponent) {
+				
+					frameUniform.cameraPosition = camera->GetTransform().position;
+					frameUniform.view = cameraComponent->GetViewMatrix();
+					frameUniform.projection = cameraComponent->GetProjectionMatrix();
+					frameUniform.viewProjection = frameUniform.projection * frameUniform.view;
+
+					renderer.SetVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+					renderer.SetFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+				}
 			}
+		
 		}
 
 		LightUniform lightUniform{};
 		lightUniform.ambient = m_ambientLight;
-		auto lights = GetActorByTag<Actor>(("Light"));
+		auto lights = GetActorsByTag<Actor>("Light");
 		for (auto light : lights)
 		{
 			if (!light->IsActive()) continue;
