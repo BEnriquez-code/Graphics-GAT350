@@ -3,7 +3,8 @@
 #include "Resources/ResourceManager.h"
 
 #define MAX_LIGHTS 8
-#define RTT
+//#define RTT
+#define POST_PROCESS
 
 using namespace nu;
 
@@ -15,7 +16,7 @@ int main() {
 
     auto colorTexture = std::make_shared<Texture>();
     colorTexture->Create(
-		512, 512,
+		Engine::Get().GetRenderer().GetWidth(), Engine::Get().GetRenderer().GetHeight(),
 		SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
 		SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
 		Engine::Get().GetRenderer()
@@ -25,8 +26,8 @@ int main() {
 
     auto depthTexture = std::make_shared<Texture>();
     depthTexture->Create(
-        512,
-        512,
+        Engine::Get().GetRenderer().GetWidth(),
+        Engine::Get().GetRenderer().GetHeight(),
         SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
         SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
 		Engine::Get().GetRenderer()
@@ -62,7 +63,51 @@ int main() {
         Engine::Get().GetEditor().BeginFrame();
         Engine::Get().GetEditor().Update(scene);
         
-#ifndef RTT
+#ifdef RTT
+        if (Engine::Get().GetRenderer().BeginFrame()) {
+            //render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("Cube")->SetActive(false);
+
+            Engine::Get().GetRenderer().BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(Engine::Get().GetRenderer());
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            //render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("Cube")->SetActive(true);
+
+
+            Engine::Get().GetRenderer().BeginRenderPass();
+            scene.Draw(Engine::Get().GetRenderer());
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(Engine::Get().GetRenderer());
+            Engine::Get().GetRenderer().EndFrame();
+        }
+
+#elif defined(POST_PROCESS)
+
+        if (Engine::Get().GetRenderer().BeginFrame()) {
+            //render to texture
+
+            Engine::Get().GetRenderer().BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(Engine::Get().GetRenderer());
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            //render to screen
+
+            Engine::Get().GetRenderer().BeginRenderPass();
+            scene.GetActorByName("PostProcess")->Draw(Engine::Get().GetRenderer());
+
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(Engine::Get().GetRenderer());
+            Engine::Get().GetRenderer().EndFrame();
+        }
+#else
         if (Engine::Get().GetRenderer().BeginFrame()) {
             Engine::Get().GetRenderer().BeginRenderPass();
 
@@ -72,31 +117,6 @@ int main() {
 
             Engine::Get().GetRenderer().EndFrame();
         }
-#else
-        if(Engine::Get().GetRenderer().BeginFrame()) {
-			//render to texture
-			scene.GetActorByName("CameraA")->SetActive(false);
-            scene.GetActorByName("CameraB")->SetActive(true);
-			scene.GetActorByName("Cube")->SetActive(false);
-
-            Engine::Get().GetRenderer().BeginRenderPass(*colorTexture, *depthTexture);
-            scene.Draw(Engine::Get().GetRenderer());
-            Engine::Get().GetRenderer().EndRenderPass();
-
-			//render to screen
-            scene.GetActorByName("CameraA")->SetActive(true);
-            scene.GetActorByName("CameraB")->SetActive(false);
-			scene.GetActorByName("Cube")->SetActive(true);
-
-
-            Engine::Get().GetRenderer().BeginRenderPass();
-            scene.Draw(Engine::Get().GetRenderer());
-            Engine::Get().GetRenderer().EndRenderPass();
-
-            Engine::Get().GetEditor().Draw(Engine::Get().GetRenderer());
-            Engine::Get().GetRenderer().EndFrame();
-        }
-
 #endif
     }
 
