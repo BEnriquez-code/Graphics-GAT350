@@ -2,7 +2,6 @@
 #include "Core/File.h"
 #include "Resources/ResourceManager.h"
 
-#define MAX_LIGHTS 8
 //#define RTT
 #define POST_PROCESS
 

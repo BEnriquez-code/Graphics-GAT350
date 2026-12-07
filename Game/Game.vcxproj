@@ -204,6 +204,7 @@
     <None Include="..\Build\Assets\materials\spot.instance.json" />
     <None Include="..\Build\Assets\materials\tavern.instance.json" />
     <None Include="..\Build\Assets\scenes\scene.json" />
+    <None Include="..\Build\Assets\scenes\scene_final.json" />
     <None Include="..\Build\Assets\scenes\scene_helmet.json" />
     <None Include="..\Build\Assets\scenes\scene_skybox.json" />
     <None Include="..\Build\Assets\textures\skybox\skybox.cubemap.json" />
