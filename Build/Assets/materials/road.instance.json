@@ -1,0 +1,8 @@
+{
+	"type": "material_instance",
+	"material": "materials/phong_normal.material.json",
+	"textures": {
+		"base_map": "textures/Road_Color.jpg",
+		"normal_map": "textures/RoadNormal.jpg"
+	}
+}

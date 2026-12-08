@@ -140,7 +140,7 @@
         {
             "name": "PostProcess",
             "type": "Actor",
-            "active": false,
+            "active": true,
             "components": [
                 {
                     "type": "ModelComponent",

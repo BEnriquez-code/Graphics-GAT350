@@ -91,6 +91,17 @@
                     "materials": [ "materials/final.instance.json" ]
                 }
             ]
+        },
+        {
+            "name": "Road",
+            "type": "Actor",
+            "components": [
+                {
+                    "type": "ModelComponent",
+                    "model": "models/plane.obj",
+                    "materials": ["materials/road.instance.json"]
+                }
+            ]
         }
         
     ]

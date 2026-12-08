@@ -125,33 +125,35 @@ namespace nu
 	}
 	void MaterialInstance::UpdateGui() {
 
-		if (m_material->GetMaterialType() == MaterialType::Lit) {
+		if (m_material->GetMaterialType() == MaterialType::PostProcess) {
+			ImGui::DragFloat("Param 1", &GetData().params[1], 0.1f);
+
+
+			ImGui::CheckboxFlags("Grayscale", &GetData().iparams[0], (uint32_t)PostProcess::GRAYSCALE);
+			ImGui::CheckboxFlags("Invert", &GetData().iparams[0], (uint32_t)PostProcess::INVERT);
+			ImGui::CheckboxFlags("Tint", &GetData().iparams[0], (uint32_t)PostProcess::TINT);
+			ImGui::CheckboxFlags("Grain", &GetData().iparams[0], (uint32_t)PostProcess::GRAIN);
+			ImGui::CheckboxFlags("Scanline", &GetData().iparams[0], (uint32_t)PostProcess::SCANLINE);
+			ImGui::CheckboxFlags("Vignette", &GetData().iparams[0], (uint32_t)PostProcess::VIGNETTE);
+			ImGui::CheckboxFlags("Posterize", &GetData().iparams[0], (uint32_t)PostProcess::POSTERIZE);
+			ImGui::CheckboxFlags("Pixelate", &GetData().iparams[0], (uint32_t)PostProcess::PIXELATE);
+			ImGui::CheckboxFlags("Wave", &GetData().iparams[0], (uint32_t)PostProcess::WAVE);
+		}
+		else if (m_material->GetMaterialType() == MaterialType::Lit) {
 		
 		}
 
-		else if (m_material->GetMaterialType() == MaterialType::PostProcess) {
 
-			ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
-			ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
-			ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
-			ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)PostProcess::GRAIN);
-			ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
-			ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)PostProcess::VIGNETTE);
-			ImGui::CheckboxFlags("Posterize", &m_data.iparams[0], (uint32_t)PostProcess::POSTERIZE);
-			ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
-			ImGui::CheckboxFlags("Wave", &m_data.iparams[0], (uint32_t)PostProcess::WAVE);
-		}
+		ImGui::ColorEdit4("Base Color", glm::value_ptr(GetData().baseColor));
+		ImGui::ColorEdit3("Specular Color", glm::value_ptr(GetData().specularColor));
+		ImGui::SliderFloat("Shininess", &GetData().shininess, 2, 256);
+		ImGui::ColorEdit3("Emissive", glm::value_ptr(GetData().emissiveColor));
+		ImGui::SliderFloat("NormalStrength", &GetData().normalStrength, 1, 10);
+		ImGui::DragFloat2("Tiling", glm::value_ptr(GetData().tiling), 0.1f);
+		ImGui::DragFloat2("Offset", glm::value_ptr(GetData().offset), 0.1f);
+		ImGui::SliderFloat("IOR", &GetData().params[0], 1, 3);
 
-		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
-		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
-		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
-		ImGui::ColorEdit3("Emissive", glm::value_ptr(m_data.emissiveColor));
-		ImGui::SliderFloat("NormalStrength", &m_data.normalStrength, 1, 10);
-		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
-		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
-		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
-
-		ImGui::DragFloat("Param1", &m_data.params[1], 0.1f);
+		ImGui::DragFloat("Param1", &GetData().params[1], 0.1f);
 
 		
 

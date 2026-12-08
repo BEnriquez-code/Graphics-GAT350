@@ -96,6 +96,9 @@
     <None Include="..\Build\Assets\textures\final\final.cubemap.json">
       <Filter>Assets\Textures</Filter>
     </None>
+    <None Include="..\Build\Assets\materials\road.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp" />
