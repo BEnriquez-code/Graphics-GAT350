@@ -88,67 +88,10 @@
                 {
                     "type": "ModelComponent",
                     "model": "models/cube.obj",
-                    "materials": [ "materials/skybox.instance.json" ]
-                }
-            ]
-        },
-        {
-            "name": "Reflection",
-            "type": "Actor",
-            "active": true,
-            "transform": {
-                "position": [ -2, 0, 0 ]
-            },
-            "components": [
-                {
-                    "type": "ModelComponent",
-                    "model": "models/sphere.obj",
-                    "materials": [ "materials/reflection.instance.json" ]
-                }
-            ]
-        },
-        {
-            "name": "Refraction",
-            "type": "Actor",
-            "active": true,
-            "transform": {
-                "position": [ 2, 0, 0 ]
-            },
-            "components": [
-                {
-                    "type": "ModelComponent",
-                    "model": "models/sphere.obj",
-                    "materials": [ "materials/refraction.instance.json" ]
-                }
-            ]
-        },
-        {
-            "name": "Cube",
-            "type": "Actor",
-            "active": false,
-            "transform": {
-                "position": [ 0, 0, 0 ]
-            },
-            "components": [
-                {
-                    "type": "ModelComponent",
-                    "model": "models/cube.obj",
-                    "materials": [ "materials/rtt.instance.json" ]
-                }
-            ]
-        },
-        {
-            "name": "PostProcess",
-            "type": "Actor",
-            "active": false,
-            "components": [
-                {
-                    "type": "ModelComponent",
-                    "model": "models/quad.obj",
-                    "materials": [ "materials/postprocess.instance.json" ]
+                    "materials": [ "materials/final.instance.json" ]
                 }
             ]
         }
-
+        
     ]
 }

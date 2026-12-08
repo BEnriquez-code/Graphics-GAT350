@@ -51,9 +51,9 @@ namespace nu
 
 		// only values present in the file override the defaults
 		JSON_READ_NAME(document, "base_color", m_data.baseColor);
-		JSON_READ_NAME(document, "specular_color", m_data.specularColor);
-		JSON_READ_NAME(document, "shininess", m_data.shininess);
-		JSON_READ_NAME(document, "emissive_color", m_data.emissiveColor);
+		JSON_READ_OPTIONAL(document, "specular_color", m_data.specularColor);
+		JSON_READ_OPTIONAL(document, "shininess", m_data.shininess);
+		JSON_READ_OPTIONAL(document, "emissive_color", m_data.emissiveColor);
 		JSON_READ_NAME(document, "tiling", m_data.tiling);
 		JSON_READ_NAME(document, "offset", m_data.offset);
 		JSON_READ_NAME(document, "params", m_data.params);
@@ -130,6 +130,7 @@ namespace nu
 		}
 
 		else if (m_material->GetMaterialType() == MaterialType::PostProcess) {
+
 			ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
 			ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
 			ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);

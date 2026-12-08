@@ -1,0 +1,10 @@
+{
+    "faces": [
+        "textures/final/posx.jpg",
+        "textures/final/negx.jpg",
+        "textures/final/posy.jpg",
+        "textures/final/negy.jpg",
+        "textures/final/posz.jpg",
+        "textures/final/negz.jpg"
+    ]
+}

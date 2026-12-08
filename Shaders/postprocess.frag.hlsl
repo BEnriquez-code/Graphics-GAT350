@@ -31,27 +31,37 @@ float4 main(Input input) : SV_Target0
     float2 uv = input.texcoord;
     
     if (material.iparams[0] & WAVE)
+    {
         uv.x += sin(frame.time + (uv.y * 20.0)) * 0.01;
+    }
     
     //pixelate
     if (material.iparams[0] & PIXELATE)
+    {
         uv = floor(uv * 10.0) / 10.0;
+    }
     
     float3 color = basemap_texture.Sample(basemap_sampler, uv).rgb;
     
-    if (material.iparams[0] & INVERT)   
+    if (material.iparams[0] & INVERT)
+    {
         color = float3(1, 1, 1) - color; // Invert the color
+    }
     
     //grayscale
     if (material.iparams[0] & GRAYSCALE)
+    {
         color = dot(color, float3(0.299, 0.587, 0.114)); // Convert to grayscale using luminance formula))
+    }
     
-        float avg = (color.r + color.g + color.b) / 3.0;
+    float avg = (color.r + color.g + color.b) / 3.0;
     color = float3(avg, avg, avg); // Convert to grayscale
     
     //tint
     if (material.iparams[0] & TINT)
+    {
         color *= material.baseColor.rgb;
+    }
     
     //brightness
     //color *= material.params[1];

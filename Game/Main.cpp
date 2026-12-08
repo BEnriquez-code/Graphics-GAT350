@@ -4,6 +4,7 @@
 
 //#define RTT
 #define POST_PROCESS
+#define RTT
 
 using namespace nu;
 
@@ -33,7 +34,7 @@ int main() {
     );
 
 	Scene scene;
-	scene.Load("scenes/scene_skybox.json");
+	scene.Load("scenes/scene_final.json");
 
     // MAIN LOOP
     bool quit = false;
@@ -67,7 +68,7 @@ int main() {
             //render to texture
             scene.GetActorByName("CameraA")->SetActive(false);
             scene.GetActorByName("CameraB")->SetActive(true);
-            scene.GetActorByName("Cube")->SetActive(false);
+            /*scene.GetActorByName("Cube")->SetActive(false);*/
 
             Engine::Get().GetRenderer().BeginRenderPass(*colorTexture, *depthTexture);
             scene.Draw(Engine::Get().GetRenderer());
@@ -76,7 +77,7 @@ int main() {
             //render to screen
             scene.GetActorByName("CameraA")->SetActive(true);
             scene.GetActorByName("CameraB")->SetActive(false);
-            scene.GetActorByName("Cube")->SetActive(true);
+            /*scene.GetActorByName("Cube")->SetActive(true);*/
 
 
             Engine::Get().GetRenderer().BeginRenderPass();

@@ -184,6 +184,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Build\Assets\materials\dandelion.instance.json" />
+    <None Include="..\Build\Assets\materials\final.instance.json" />
     <None Include="..\Build\Assets\materials\flat_plane.instance.json" />
     <None Include="..\Build\Assets\materials\ground.instance.json" />
     <None Include="..\Build\Assets\materials\lava.instance.json" />
@@ -207,6 +208,7 @@
     <None Include="..\Build\Assets\scenes\scene_final.json" />
     <None Include="..\Build\Assets\scenes\scene_helmet.json" />
     <None Include="..\Build\Assets\scenes\scene_skybox.json" />
+    <None Include="..\Build\Assets\textures\final\final.cubemap.json" />
     <None Include="..\Build\Assets\textures\skybox\skybox.cubemap.json" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
