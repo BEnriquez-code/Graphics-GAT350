@@ -2,7 +2,7 @@
 #include "Core/File.h"
 #include "Resources/ResourceManager.h"
 
-#define RTT
+//#define RTT
 #define POST_PROCESS
 
 using namespace nu;
@@ -33,7 +33,7 @@ int main() {
     );
 
 	Scene scene;
-	scene.Load("scenes/scene_final.json");
+	scene.Load("scenes/scene_skybox.json");
 
     // MAIN LOOP
     bool quit = false;

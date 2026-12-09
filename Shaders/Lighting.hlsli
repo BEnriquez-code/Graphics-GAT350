@@ -17,11 +17,10 @@ struct Material
     float shininess;
     float3 emissiveColor;
     float normalStrength;
-    float padding;
     float2 tiling;
     float2 offset;
     float4 params;
-    uint4 iparams;
+    uint4 iparams;  
 };
 
 struct Light

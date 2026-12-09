@@ -38,7 +38,7 @@ float4 main(Input input) : SV_Target0
     //pixelate
     if (material.iparams[0] & PIXELATE)
     {
-        uv = floor(uv * 10.0) / 10.0;
+        uv = floor(uv * 100.0) / 100.0;
     }
     
     float3 color = basemap_texture.Sample(basemap_sampler, uv).rgb;
@@ -54,8 +54,6 @@ float4 main(Input input) : SV_Target0
         color = dot(color, float3(0.299, 0.587, 0.114)); // Convert to grayscale using luminance formula))
     }
     
-    float avg = (color.r + color.g + color.b) / 3.0;
-    color = float3(avg, avg, avg); // Convert to grayscale
     
     //tint
     if (material.iparams[0] & TINT)
@@ -66,7 +64,10 @@ float4 main(Input input) : SV_Target0
     //brightness
     //color *= material.params[1];
     
-    if (fmod(input.position.y, 3.0) < 1.0) color *= 0.5; // Darken every third row of pixels
+    if (fmod(input.position.y, 3.0) < 1.0)
+    {
+        color *= 0.5; // Darken every third row of pixels
+    }
     
     //vignette
     if (material.iparams[0] & VIGNETTE)
@@ -84,9 +85,12 @@ float4 main(Input input) : SV_Target0
     
     
     //grain
-    float noise = Random(uv.xy * frame.time);
-    color += (noise - 0.5) * 0.25; // Add noise to the color)
+    if (material.iparams[0] & GRAIN)
+    {
+        float noise = Random(uv.xy * frame.time);
+        color += (noise - 0.5) * 0.25; // Add noise to the color)
+    }
     
-    return float4(color, 1);
-}
+        return float4(color, 1);
+    }
 
