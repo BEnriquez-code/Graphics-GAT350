@@ -1,0 +1,11 @@
+{
+	"type": "material_instance",
+	"material": "materials/multi.material.json",
+	"emissive_color": [0, 0, 0],
+	"tiling": [ 1, 1 ],
+	"textures": {
+		"base1_map": "textures/Aluminum_2.jpg",
+		"base2_map": "textures/trim.jpg",
+		"base3_map": "textures/grille.jpg"
+	}
+}

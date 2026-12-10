@@ -33,7 +33,7 @@ int main() {
     );
 
 	Scene scene;
-	scene.Load("scenes/scene_skybox.json");
+	scene.Load("scenes/scene_final.json");
 
     // MAIN LOOP
     bool quit = false;

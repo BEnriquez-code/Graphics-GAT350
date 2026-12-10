@@ -99,10 +99,84 @@
                 {
                     "type": "ModelComponent",
                     "model": "models/plane.obj",
-                    "materials": ["materials/road.instance.json"]
+                    "materials": [ "materials/road.instance.json" ]
+                }
+            ]
+        },
+        {
+            "name": "Car",
+            "type": "Actor",
+            "transform": {
+                "scale": [ 0.0005, 0.0005, 0.0005 ]
+            },
+            "components": [
+                {
+                    "type": "ModelComponent",
+                    "model": "models/r8.obj",
+                    "materials": [ "materials/reflection.instance.json" ]
+
+                }
+            ]
+        },
+        {
+            "name": "LightPole",
+            "type": "Actor",
+            "transform": {
+                "position": [ -3, 0, 0 ],
+                "scale": [ 0.25, 0.25, 0.25 ],
+                "rotation": [ -90.0, -180.0, 0 ]
+            },
+            "components": [
+                {
+                    "type": "ModelComponent",
+                    "model": "models/singlelightpole.obj",
+                    "materials": [ "materials/lightpole.instance.json" ]
+                }
+            ]
+        },
+        {
+            "name": "LightPole2",
+            "type": "Actor",
+            "transform": {
+                "position": [ -3, 0, -7 ],
+                "scale": [ 0.25, 0.25, 0.25 ],
+                "rotation": [ -90.0, -180.0, 0 ]
+            },
+            "components": [
+                {
+                    "type": "ModelComponent",
+                    "model": "models/singlelightpole.obj",
+                    "materials": [ "materials/lightpole.instance.json" ]
+                }
+            ]
+        },
+        {
+            "name": "Plane",
+            "type": "Actor",
+            "transform": {
+                "position": [ -5, 5, -5 ],
+                "scale": [ 0.2, 0.2, 0.2 ]
+            },
+            "components": [
+                {
+                    "type": "ModelComponent",
+                    "model": "models/PLANE_f.obj",
+                    "materials": [ "materials/refraction.instance.json" ]
+                }
+            ]
+        },
+        {
+            "name": "PostProcess",
+            "type": "Actor",
+            "active": true,
+            "components": [
+                {
+                    "type": "ModelComponent",
+                    "model": "models/quad.obj",
+                    "materials": [ "materials/postprocess.instance.json" ]
                 }
             ]
         }
-        
+
     ]
 }

@@ -1,0 +1,12 @@
+{
+	"type": "material_instance",
+	"material": "materials/phong_normal.material.json",
+	"emissive_color": [0, 0, 0],
+	"tiling": [ 1, 1 ],
+	"textures": {
+		"base_map": "textures/metal_basecolor.jpg",
+		"specular_map": "textures/metal_specular.jpg",
+		"emissive_map": "textures/yellowemission.png",
+		"normal_map": "textures/metal_normal.jpg"
+	}
+}
