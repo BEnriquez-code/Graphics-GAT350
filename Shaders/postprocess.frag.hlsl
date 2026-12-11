@@ -69,7 +69,11 @@ float4 main(Input input) : SV_Target0
     //brightness
     //color *= material.params[1];
     
-   if ((material.iparams[0] & SCANLINE) && fmod(input.position.y, 3.0) < 1.0)
+    //SCANELINE
+    if ((material.iparams[0] & SCANLINE) && fmod(input.position.y, 3.0) < 1.0)
+    {
+        color *= 0.5;
+    }
     
     //vignette
     if (material.iparams[0] & VIGNETTE)
